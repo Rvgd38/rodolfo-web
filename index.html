@@ -143,4 +143,410 @@
         .btn-solid-plan { background: var(--brand-lime); color: #000; padding: 15px; border-radius: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: 0.3s; width: 100%; font-family: 'Inter', sans-serif; border: none; }
         .btn-solid-plan:hover { background: var(--neon-green); transform: translateY(-2px); }
         
-        .pricing-card.popular { background: linear-gradient
+        .pricing-card.popular { background: linear-gradient(180deg, #111315 0%, rgba(118, 255, 3, 0.06) 100%); transform: scale(1.04); z-index: 10; }
+        .pricing-card.popular:hover { transform: scale(1.06); }
+        .popular-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--brand-lime); color: #000; padding: 5px 15px; font-family: 'Rajdhani', sans-serif; font-weight: 700; border-radius: 20px; font-size: 14px; letter-spacing: 1px; }
+
+        /* MODAL DINÁMICO DE PAGO */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.9); backdrop-filter: blur(10px); z-index: 2000; display: none; justify-content: center; align-items: center; padding: 20px; opacity: 0; transition: opacity 0.3s; }
+        .modal-content { background: var(--bg-card); width: 100%; max-width: 600px; padding: 40px; border-radius: 20px; border: 1px solid #333; position: relative; max-height: 90vh; overflow-y: auto; text-align: left; }
+        .close-modal { position: absolute; top: 20px; right: 20px; background: transparent; border: none; color: var(--text-gray); font-size: 24px; cursor: pointer; transition: 0.3s; }
+        .close-modal:hover { color: var(--brand-lime); }
+        .modal-content h3 { font-size: 32px; color: var(--brand-lime); margin-bottom: 10px; border-bottom: 1px solid #333; padding-bottom: 15px; }
+        .modal-content .price-tag { font-family: 'Rajdhani', sans-serif; font-size: 40px; font-weight: 700; margin-bottom: 20px; }
+        .modal-content ul { list-style: none; margin-bottom: 30px; }
+        .modal-content ul li { font-size: 15px; margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px; color: #ddd; }
+        .modal-content ul li i { color: var(--brand-lime); margin-top: 4px; font-style: normal; }
+        .payment-box { background: #0a0a0a; border: 1px solid #222; border-radius: 12px; padding: 20px; margin-bottom: 30px; }
+        .payment-box h4 { font-size: 16px; margin-bottom: 15px; color: #AAA; }
+        .pay-method { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; font-size: 14px; }
+        .pay-method img, .pay-method i { width: 30px; text-align: center; font-size: 24px; color: var(--brand-lime); }
+        .btn-whatsapp-modal { display: block; width: 100%; background: #25D366; color: #000; text-align: center; padding: 18px; border-radius: 8px; font-weight: 700; font-family: 'Inter', sans-serif; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+        .btn-whatsapp-modal:hover { background: #1ebc59; transform: translateY(-2px); }
+
+        /* FOOTER SOCIAL ICONS */
+        .footer-social { display: flex; justify-content: center; flex-wrap: wrap; gap: 30px; margin-top: 20px; }
+        .footer-social a { color: var(--text-light); font-size: 30px; transition: all 0.3s; }
+        .footer-social a:hover { color: var(--brand-lime); transform: translateY(-3px); }
+
+        @media (max-width: 960px) {
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .brand-text { font-size: 20px; }
+            .logo-img { height: 38px; }
+            .header-socials { padding-left: 10px; gap: 10px; }
+            
+            section { padding: 65px 0; }
+            .hero { flex-direction: column; text-align: center; padding-top: 110px; gap: 30px; min-height: auto; }
+            .hero .photo-frame { order: -1; }
+            .hero-text h1 { font-size: 38px; }
+            .hero-text p { margin-left: auto; margin-right: auto; font-size: 16px; }
+            .hero-actions { justify-content: center; width: 100%; }
+            .hero-actions a { width: 100%; }
+            .photo-frame img { max-height: 400px; }
+
+            .grid-2 { grid-template-columns: 1fr; gap: 35px; text-align: left; }
+            .grid-2 .photo-frame { order: -1; }
+            .section-title { font-size: 34px; }
+
+            .pricing-card.popular { transform: scale(1); }
+            .pricing-card.popular:hover { transform: scale(1.02); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-content">
+            <div class="brand-group">
+                <a href="#"><img src="logo.png?v=rg2026" onerror="this.src='logo.jpg'" alt="RG Logo" class="logo-img"></a>
+                <div class="brand-text">RG<span>COACH</span></div>
+                <div class="header-socials">
+                    <a href="https://www.instagram.com/rodolfoissa_coach?igsh=bjZ4Mm1rZWUxMDd4" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@rg.trainer?_r=1&_t=ZS-96lgbfyosC5" target="_blank" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://youtube.com/@RG.BienestaryFitness" target="_blank" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://www.facebook.com/profile.php?id=61590348699813" target="_blank" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                </div>
+            </div>
+
+            <nav class="nav-links">
+                <a href="#metodo" class="link-text">El Enfoque</a>
+                <a href="#videos" class="link-text">Videoteca</a>
+                <a href="#rutina-gratis" class="link-text">Rutina Gratis</a>
+                <a href="#nutricion-gratis" class="link-text">Guía Alimentaria</a>
+                <a href="#planes" class="nav-cta">Planes</a>
+            </nav>
+
+            <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="mobile-menu">
+            <a href="#metodo" onclick="toggleMobileMenu()">El Enfoque</a>
+            <a href="#videos" onclick="toggleMobileMenu()">Videoteca Técnica</a>
+            <a href="#rutina-gratis" onclick="toggleMobileMenu()">Rutina Anti-Cortisol (Gratis)</a>
+            <a href="#nutricion-gratis" onclick="toggleMobileMenu()">Guía Alimentaria (Gratis)</a>
+            <a href="#planes" class="mobile-highlight" onclick="toggleMobileMenu()">Planes de Entrenamiento</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero container">
+        <div class="hero-text">
+            <div class="hero-badge"><i class="fa-solid fa-bolt"></i> Biomecánica & Salud Metabólica</div>
+            <h1>Entrena con Técnica, Libera el Estrés y <span>Transforma tu Físico</span></h1>
+            <p>Aprende a ejecutar cada ejercicio sin riesgo articular y reorganiza tu alimentación para reducir el cortisol y perder grasa corporal, sin dietas extremas ni rutinas genéricas.</p>
+            <div class="hero-actions">
+                <a href="#rutina-gratis" class="btn-neon"><i class="fa-solid fa-gift"></i> VER RUTINA Y GUÍA GRATIS</a>
+                <a href="#planes" class="btn-outline">PLANES DE COACHING</a>
+            </div>
+        </div>
+        <div class="photo-frame">
+            <img src="foto4.jpeg" onerror="this.src='foto4.jpg'; this.onerror=function(){this.src='foto4.jpg.jpeg'};" alt="Coach Rodolfo González">
+        </div>
+    </section>
+
+    <!-- MÓDULO 2A: EL ENFOQUE -->
+    <section id="metodo" class="container grid-2">
+        <div class="photo-frame">
+            <img src="foto2.jpg.jpeg" onerror="this.src='foto2.jpg'; this.onerror=function(){this.src='foto2.jpeg'};" alt="Entrenamiento biomecánico y control de estrés">
+        </div>
+        <div class="text-box">
+            <h2 class="section-title">¿El estrés diario y la falta de tiempo te <span>frenan</span>?</h2>
+            <p style="color: var(--text-gray); font-size: 16px;">
+                La sobrecarga laboral y el cortisol crónicamente elevado agotan tu energía y bloquean la pérdida de grasa. Entrenar sin técnica o copiar rutinas genéricas cuando estás agotado solo aumenta el riesgo de lesión y la frustración.
+            </p>
+            <ul class="focus-list">
+                <li>
+                    <i class="fa-solid fa-compass-drafting"></i>
+                    <div>
+                        <strong>Precisión Biomecánica</strong>
+                        <span>Alineamos cada movimiento a tus palancas articulares para estimular el músculo sin desgaste innecesario.</span>
+                    </div>
+                </li>
+                <li>
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <div>
+                        <strong>Dosis Exacta Anti-Cortisol</strong>
+                        <span>Estímulo eficiente para oxidar grasa y ganar fuerza sin saturar tu sistema nervioso.</span>
+                    </div>
+                </li>
+                <li>
+                    <i class="fa-solid fa-utensils"></i>
+                    <div>
+                        <strong>Educación Alimentaria Real</strong>
+                        <span>Aprende qué alimentos inflamatorios retirar y cuáles priorizar según tu metabolismo, sin dietas extremas.</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- MÓDULO 2B: VIDEOTECA TÉCNICA ESCALABLE -->
+    <section id="videos" class="video-section">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center;">Videoteca de <span>Ejecución Técnica</span></h2>
+            <p class="section-subtitle">
+                Aprende la mecánica correcta de cada ejercicio antes de añadir peso. Selecciona una categoría para filtrar los movimientos.
+            </p>
+
+            <div class="video-filters" id="video-filters">
+                <button class="filter-btn active" onclick="filtrarVideos('todos', this)">Todos</button>
+                <button class="filter-btn" onclick="filtrarVideos('tren-superior', this)">Tren Superior</button>
+                <button class="filter-btn" onclick="filtrarVideos('tren-inferior', this)">Tren Inferior</button>
+                <button class="filter-btn" onclick="filtrarVideos('core-movilidad', this)">Core y Anti-Estrés</button>
+            </div>
+
+            <div class="video-grid" id="video-grid"></div>
+
+            <div class="video-load-more" id="video-load-more" style="display: none;">
+                <button class="btn-outline" onclick="mostrarTodosVideos()">VER TODOS LOS EJERCICIOS</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- AQUÍ INSERTAREMOS EN EL PASO 3: #rutina-gratis -->
+    <!-- AQUÍ INSERTAREMOS EN EL PASO 4: #nutricion-gratis -->
+
+    <!-- SECCIÓN PLANES DE INTERVENCIÓN -->
+    <section id="planes" class="pricing-section">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center;">Planes de <span>Intervención</span></h2>
+            <p class="section-subtitle">Selecciona el nivel de acompañamiento que necesitas. Todos los planes incluyen Entrevista Motivacional privada.</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Plan Forja</h3>
+                    <p class="desc">Para personas que dominan su alimentación pero necesitan guía experta y técnica.</p>
+                    <div class="price">$45 <span>/ mes</span></div>
+                    <button class="btn-solid-plan" onclick="abrirPlan('forja')">VER DETALLES</button>
+                </div>
+                
+                <div class="pricing-card popular">
+                    <div class="popular-badge">EL MÁS SOLICITADO</div>
+                    <h3>Plan Integral</h3>
+                    <p class="desc">La sincronización perfecta. Entrenamiento biomecánico + Estructura Nutricional.</p>
+                    <div class="price">$90 <span>/ mes</span></div>
+                    <button class="btn-solid-plan" onclick="abrirPlan('integral')">VER DETALLES</button>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Plan Renace</h3>
+                    <p class="desc">Servicio Élite 360º. Físico, Nutrición, Bienestar mental y comunicación prioritaria.</p>
+                    <div class="price">$150 <span>/ mes</span></div>
+                    <button class="btn-solid-plan" onclick="abrirPlan('renace')">VER DETALLES</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA WHATSAPP -->
+    <section style="text-align: center; border-bottom: none; padding-bottom: 70px; padding-top: 70px;">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center;">Da el Primer Paso <span>sin Compromisos</span></h2>
+            <p class="section-subtitle" style="margin-bottom: 32px;">
+                Hablemos de tus objetivos, tu nivel de estrés actual y cómo podemos adaptar un plan a tu vida. Haz clic abajo para iniciar una charla directa y confidencial.
+            </p>
+            <a href="https://wa.me/584141109723?text=Hola%20Coach%20Rodolfo%2C%20vengo%20de%20tu%20p%C3%A1gina%20web%20y%20quiero%20iniciar%20mi%20camino%20al%20bienestar" target="_blank" class="btn-neon">
+                <i class="fa-brands fa-whatsapp"></i> INICIAR MI CAMINO AL BIENESTAR
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="background: var(--bg-card); padding: 50px 20px 30px 20px; text-align: center; border-top: 1px solid var(--border-subtle);">
+        <div style="display: flex; justify-content: center; margin-bottom: 20px;">
+            <img src="logo.png?v=rg2026" onerror="this.src='logo.jpg'" alt="RG Logo" style="height: 60px; border-radius: 12px; border: 1px solid rgba(118,255,3,0.3);">
+        </div>
+        <p style="color: var(--text-gray); font-size: 15px; letter-spacing: 1px;">Conectemos a través de mis plataformas:</p>
+        <div class="footer-social">
+            <a href="https://www.instagram.com/rodolfoissa_coach?igsh=bjZ4Mm1rZWUxMDd4" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@rg.trainer?_r=1&_t=ZS-96lgbfyosC5" target="_blank" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://youtube.com/@RG.BienestaryFitness" target="_blank" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=61590348699813" target="_blank" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+        <p style="color: var(--text-gray); font-size: 13px; margin-top: 35px;">&copy; 2026 Rodolfo González - RG Coach. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- MODAL DINÁMICO DE PLANES -->
+    <div id="plan-modal" class="modal-overlay" onclick="if(event.target === this) cerrarModal();">
+        <div class="modal-content">
+            <button class="close-modal" onclick="cerrarModal()"><i class="fa-solid fa-xmark"></i></button>
+            <h3 id="modal-title">Plan</h3>
+            <div class="price-tag" id="modal-price">$0</div>
+            
+            <ul id="modal-features"></ul>
+
+            <div class="payment-box">
+                <h4>Métodos de Pago Internacionales:</h4>
+                <div class="pay-method"><i class="fa-solid fa-building-columns"></i> <span><strong>Facebank / Tarjeta</strong> (Solicita link al Coach)</span></div>
+                <div class="pay-method"><i class="fa-solid fa-p"></i> <span><strong>Payoneer</strong> (Transferencia global)</span></div>
+                <div class="pay-method"><img src="https://cryptologos.cc/logos/bnb-bnb-logo.png?v=029" style="width:20px;"> <span><strong>Binance Pay</strong> (USDT sin comisiones)</span></div>
+                <div class="pay-method"><i class="fa-solid fa-wallet" style="color:#aa00ff;"></i> <span style="color:#DDD;"><strong>Zinli</strong> (Latinoamérica)</span></div>
+            </div>
+
+            <a href="#" id="modal-btn-whatsapp" target="_blank" class="btn-whatsapp-modal">
+                <i class="fa-brands fa-whatsapp" style="font-size: 20px;"></i> ENVIAR MENSAJE AL COACH
+            </a>
+            <p style="text-align: center; color: var(--text-gray); font-size: 12px; margin-top: 15px;">Habla conmigo directamente. Acordaremos el pago y agendaremos tu Entrevista Motivacional.</p>
+        </div>
+    </div>
+
+    <script>
+        // MENÚ MÓVIL
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('active');
+        }
+
+        // BASE DE DATOS ESCALABLE DE LA VIDEOTECA
+        const videosData = [
+            {
+                title: 'Control Biomecánico y Postura (Video 1)',
+                category: 'tren-superior',
+                categoryLabel: 'Tren Superior',
+                type: 'mp4',
+                src: 'video.mp4.mp4',
+                fallback: 'video.mp4',
+                cue: 'Mantén escápulas estables y controla la fase excéntrica durante 3 segundos para maximizar la tensión mecánica.'
+            },
+            {
+                title: 'Ejecución Segura y Estabilidad (Video 2)',
+                category: 'tren-inferior',
+                categoryLabel: 'Tren Inferior',
+                type: 'mp4',
+                src: 'video2.mp4',
+                fallback: 'video2.mp4.mp4',
+                cue: 'Alinea rodillas con la punta de los pies y evita perder la curvatura lumbar neutra en el punto más profundo.'
+            }
+        ];
+
+        let currentFilter = 'todos';
+        let showAllVideos = false;
+        const INITIAL_VIDEO_LIMIT = 6;
+
+        function renderVideos() {
+            const grid = document.getElementById('video-grid');
+            const loadMoreBox = document.getElementById('video-load-more');
+            const filtered = currentFilter === 'todos'
+                ? videosData
+                : videosData.filter(v => v.category === currentFilter);
+
+            const visible = showAllVideos ? filtered : filtered.slice(0, INITIAL_VIDEO_LIMIT);
+            grid.innerHTML = '';
+
+            if (visible.length === 0) {
+                grid.innerHTML = `<p style="color: var(--text-gray); grid-column: 1 / -1; text-align: center; padding: 30px 0;">Próximamente añadiremos ejercicios en esta categoría.</p>`;
+                loadMoreBox.style.display = 'none';
+                return;
+            }
+
+            visible.forEach(v => {
+                let playerHtml = '';
+                if (v.type === 'mp4') {
+                    playerHtml = `
+                        <video controls controlsList="nodownload" playsinline preload="none">
+                            <source src="${v.src}" onerror="this.src='${v.fallback}'" type="video/mp4">
+                        </video>`;
+                } else if (v.type === 'youtube') {
+                    playerHtml = `
+                        <div class="yt-facade" onclick="cargarYouTube(this, '${v.youtubeId}')">
+                            <img src="https://img.youtube.com/vi/${v.youtubeId}/hqdefault.jpg" alt="${v.title}" loading="lazy">
+                            <button class="yt-play-btn" aria-label="Reproducir video"><i class="fa-solid fa-play"></i></button>
+                        </div>`;
+                }
+
+                grid.innerHTML += `
+                    <article class="video-card">
+                        <div class="video-wrapper">${playerHtml}</div>
+                        <div class="video-meta">
+                            <div>
+                                <span class="video-tag">${v.categoryLabel}</span>
+                                <h3>${v.title}</h3>
+                            </div>
+                            <p>${v.cue}</p>
+                        </div>
+                    </article>`;
+            });
+
+            loadMoreBox.style.display = (!showAllVideos && filtered.length > INITIAL_VIDEO_LIMIT) ? 'block' : 'none';
+        }
+
+        function filtrarVideos(category, btn) {
+            currentFilter = category;
+            showAllVideos = false;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderVideos();
+        }
+
+        function mostrarTodosVideos() {
+            showAllVideos = true;
+            renderVideos();
+        }
+
+        function cargarYouTube(container, ytId) {
+            container.outerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        }
+
+        // MOTOR DE PRECIOS Y MODAL
+        const planesData = {
+            'forja': {
+                title: 'Plan Forja', price: '$45 / mes',
+                features: [
+                    '<i>✓</i> Diseño de Programa Personalizado para casa o gym.',
+                    '<i>✓</i> Enfoque Biomecánico: máxima seguridad articular.',
+                    '<i>✓</i> Ajustes mensuales según tu evolución.',
+                    '<i>✓</i> Revisión de técnica por video (Soporte Básico).'
+                ],
+                wpMsg: 'Hola Coach Rodolfo, leí los detalles en tu web y quiero iniciar mi transformación con el Plan Forja ($45). ¿Cómo procedemos con el pago?'
+            },
+            'integral': {
+                title: 'Plan Integral', price: '$90 / mes',
+                features: [
+                    '<i>✓</i> <strong>Todo lo incluido en el Plan Forja.</strong>',
+                    '<i>✓</i> Planificación Nutricional Estratégica (Macros y Suplementación).',
+                    '<i>✓</i> Sin dietas extremas: Educación alimentaria.',
+                    '<i>✓</i> Evaluación y ajustes continuos para no estancarte.'
+                ],
+                wpMsg: 'Hola Coach Rodolfo, leí los detalles en tu web y quiero iniciar mi transformación con el Plan Integral ($90). ¿Cómo procedemos con el pago?'
+            },
+            'renace': {
+                title: 'Plan Renace', price: '$150 / mes',
+                features: [
+                    '<i>✓</i> <strong>Todo lo incluido en el Plan Integral.</strong>',
+                    '<i>✓</i> Programa de Bienestar Mental y reducción de cortisol.',
+                    '<i>✓</i> Optimización del sueño y regeneración.',
+                    '<i>✓</i> Acompañamiento VIP prioritario y en tiempo real.'
+                ],
+                wpMsg: 'Hola Coach Rodolfo, leí los detalles en tu web y quiero iniciar mi transformación 360º con el Plan Renace ($150). ¿Cómo procedemos con el pago?'
+            }
+        };
+
+        function abrirPlan(planKey) {
+            const data = planesData[planKey];
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-price').innerHTML = data.price;
+            
+            const ul = document.getElementById('modal-features');
+            ul.innerHTML = '';
+            data.features.forEach(f => { ul.innerHTML += `<li>${f}</li>`; });
+
+            const encodedMsg = encodeURIComponent(data.wpMsg);
+            document.getElementById('modal-btn-whatsapp').href = `https://wa.me/584141109723?text=${encodedMsg}`;
+
+            const modal = document.getElementById('plan-modal');
+            modal.style.display = 'flex';
+            setTimeout(() => { modal.style.opacity = '1'; }, 10);
+        }
+
+        function cerrarModal() {
+            const modal = document.getElementById('plan-modal');
+            modal.style.opacity = '0';
+            setTimeout(() => { modal.style.display = 'none'; }, 300);
+        }
+
+        document.addEventListener('DOMContentLoaded', renderVideos);
+    </script>
+</body>
+</html>
