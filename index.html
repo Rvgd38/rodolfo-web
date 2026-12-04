@@ -93,8 +93,47 @@
         .photo-frame { flex: 0.9; position: relative; display: flex; justify-content: center; width: 100%; }
         .photo-frame img { display: block; width: 100%; max-width: 480px; height: auto; max-height: 580px; object-fit: cover; border-radius: 14px; border: 1px solid rgba(118, 255, 3, 0.4); box-shadow: 0 20px 50px rgba(0,0,0,0.9), 0 0 25px rgba(57, 255, 20, 0.12); transition: transform 0.4s ease; }
         .photo-frame img:hover { transform: scale(1.015); }
+/* SECCIÓN EL ENFOQUE */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+        .section-title { font-size: 42px; line-height: 1.1; margin-bottom: 18px; }
+        .section-title span { color: var(--brand-lime); }
+        .section-subtitle { color: var(--text-gray); font-size: 16px; max-width: 680px; margin: 0 auto; }
+        .focus-list { list-style: none; margin-top: 25px; display: flex; flex-direction: column; gap: 16px; }
+        .focus-list li { display: flex; align-items: flex-start; gap: 14px; background: var(--bg-card); border: 1px solid var(--border-subtle); padding: 16px 18px; border-radius: 10px; }
+        .focus-list li i { color: var(--brand-lime); font-size: 18px; margin-top: 3px; }
+        .focus-list li strong { color: #FFF; display: block; font-family: 'Rajdhani', sans-serif; font-size: 18px; letter-spacing: 0.5px; margin-bottom: 2px; }
+        .focus-list li span { color: var(--text-gray); font-size: 14px; line-height: 1.5; }
 
+        /* VIDEOTECA TÉCNICA ESCALABLE */
+        .video-section { background: #050607; text-align: center; }
+        .video-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 32px 0 36px 0; }
+        .filter-btn { background: var(--bg-card); color: var(--text-gray); border: 1px solid var(--border-subtle); padding: 10px 20px; border-radius: 30px; font-family: 'Rajdhani', sans-serif; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; cursor: pointer; transition: 0.25s; }
+        .filter-btn:hover { border-color: var(--brand-lime); color: #FFF; }
+        .filter-btn.active { background: var(--brand-lime); color: #000; border-color: var(--brand-lime); box-shadow: 0 0 15px rgba(118, 255, 3, 0.25); }
+
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 25px; text-align: left; }
+        .video-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; overflow: hidden; transition: transform 0.3s, border-color 0.3s; display: flex; flex-direction: column; }
+        .video-card:hover { transform: translateY(-4px); border-color: rgba(118, 255, 3, 0.55); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7); }
+        
+        .video-wrapper { position: relative; width: 100%; background: #000; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .video-wrapper video, .video-wrapper iframe { width: 100%; height: 100%; border: none; object-fit: contain; display: block; }
+        
+        /* Fachada ligera para YouTube (0 MB de peso hasta hacer clic) */
+        .yt-facade { position: relative; width: 100%; height: 100%; cursor: pointer; background: #000; }
+        .yt-facade img { width: 100%; height: 100%; object-fit: cover; opacity: 0.82; transition: opacity 0.3s, transform 0.3s; }
+        .yt-facade:hover img { opacity: 1; transform: scale(1.03); }
+        .yt-play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 62px; height: 62px; border-radius: 50%; background: rgba(118, 255, 3, 0.92); color: #000; border: none; font-size: 22px; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 0 25px rgba(57, 255, 20, 0.5); transition: 0.25s; }
+        .yt-facade:hover .yt-play-btn { transform: translate(-50%, -50%) scale(1.1); background: var(--neon-green); }
+
+        .video-meta { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .video-tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--brand-lime); margin-bottom: 8px; }
+        .video-meta h3 { font-size: 20px; margin-bottom: 8px; line-height: 1.2; }
+        .video-meta p { font-size: 13.5px; color: var(--text-gray); line-height: 1.5; }
+        .video-load-more { margin-top: 35px; }
         @media (max-width: 960px) {
+            .grid-2 { grid-template-columns: 1fr; gap: 35px; text-align: left; }
+            .grid-2 .photo-frame { order: -1; }
+            .section-title { font-size: 34px; }
             .nav-links { display: none; }
             .menu-toggle { display: block; }
             .brand-text { font-size: 20px; }
